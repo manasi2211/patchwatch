@@ -1,0 +1,231 @@
+/* ============================================================
+   KEV Workbench — visual style
+   Light "audit workbench": ink text, teal accent, mono for data.
+   ============================================================ */
+
+:root {
+  --paper:  #f2f5f7;
+  --panel:  #ffffff;
+  --ink:    #182430;
+  --muted:  #5c6c7c;
+  --line:   #d8e0e6;
+  --accent: #0d5c63;
+  --signal: #c8385a;
+  --mono:   "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+header { max-width: 960px; margin: 40px auto 8px; padding: 0 20px; }
+
+h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 34px;
+  line-height: 1.15;
+}
+h1 span { color: var(--accent); }
+
+.sub { color: var(--muted); max-width: 620px; margin-top: 10px; }
+
+.why    { color: var(--muted); font-size: 13.5px; max-width: 640px; margin-top: 10px; font-style: italic; }
+.byline { font-size: 13px; margin-top: 8px; }
+.byline a { color: var(--accent); }
+
+.status { font-family: var(--mono); font-size: 12.5px; margin-top: 14px; color: var(--accent); }
+.status.error { color: var(--signal); }
+
+main { max-width: 960px; margin: 0 auto; padding: 10px 20px 60px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px 24px;
+  margin-top: 22px;
+}
+
+h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.hint { color: var(--muted); font-size: 13.5px; }
+code { font-family: var(--mono); background: #e8eef1; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+
+/* ---- insight chips ---- */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.chips button {
+  background: #e8eef1; border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 14px; font-size: 12.5px; font-family: var(--mono);
+  cursor: pointer; color: var(--ink);
+}
+.chips button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---- upload area ---- */
+.upload {
+  display: block;
+  border: 1.5px dashed var(--line);
+  border-radius: 10px;
+  padding: 26px;
+  margin-top: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.upload:hover, .upload.drag { border-color: var(--accent); background: #f6fafa; }
+.upload input { display: none; }
+.upload em { display: block; color: var(--muted); font-style: normal; font-size: 12.5px; margin-top: 6px; }
+
+/* ---- SQL box ---- */
+textarea {
+  width: 100%;
+  min-height: 150px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  resize: vertical;
+}
+textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+.row { display: flex; align-items: center; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.primary:hover { background: #0a4a50; }
+button.primary:disabled { background: var(--muted); cursor: wait; }
+
+/* ---- results table ---- */
+.tablewrap { overflow: auto; max-height: 480px; margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td {
+  font-family: var(--mono);
+  text-align: left;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+th {
+  position: sticky; top: 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+}
+tr:nth-child(even) td { background: #f7fafb; }
+
+.sev-critical { color: var(--signal); font-weight: 700; }
+.sev-high     { color: #b45309; font-weight: 600; }
+
+/* ---- E2E checklist ---- */
+.checklist { list-style: none; margin-top: 14px; }
+.checklist li {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.checklist .ok::before   { content: "✓ "; color: var(--accent); font-weight: 700; }
+.checklist .fail::before { content: "✗ "; color: var(--signal); font-weight: 700; }
+
+/* ---- stats + charts ---- */
+.subhead {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.chart-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px 8px;
+}
+.chart-card h4 {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.chart-card canvas { width: 100% !important; height: 170px !important; }
+
+.error-box {
+  margin-top: 12px;
+  border: 1px solid var(--signal);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--signal);
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 26px; }
+  .panel { padding: 16px; }
+}
+
+/* ---- secondary button + chat ---- */
+button.secondary {
+  background: #fff; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 8px;
+  padding: 9px 18px; font-family: "Space Grotesk", sans-serif;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+button.secondary:disabled { color: var(--muted); border-color: var(--line); cursor: default; }
+
+.chat-log { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 85%; padding: 10px 14px; border-radius: 10px; font-size: 14px; white-space: pre-wrap; }
+.msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+.msg.ai   { align-self: flex-start; background: #e8eef1; }
+.msg.ai .use-sql {
+  display: block; margin-top: 8px; background: var(--ink); color: #fff;
+  border: none; border-radius: 6px; padding: 6px 12px;
+  font-family: var(--mono); font-size: 12px; cursor: pointer;
+}
+#chatInput {
+  flex: 1; min-width: 220px; padding: 10px 14px;
+  border: 1px solid var(--line); border-radius: 8px;
+  font-family: "Inter", sans-serif; font-size: 14px;
+}
+#chatInput:focus { outline: 2px solid var(--accent); border-color: transparent; }
