@@ -490,33 +490,7 @@ function escapeHtml(s) {
 
 /* ---- Curated insight queries (requirement 6) ---- */
 const INSIGHTS = [
-  {
-    label: "The deadline cliff",
-    sql:
-`-- How much time do agencies get to patch? By year:
-SELECT yearAdded,
-       COUNT(*) AS bugs_added,
-       ROUND(AVG(remediationWindowDays), 1) AS avg_days_to_fix
-FROM tablename
-GROUP BY yearAdded
-ORDER BY yearAdded;`,
-  },
-  {
-    label: "Zombie bugs",
-    sql:
-`-- How old were bugs when caught being exploited - and are old bugs still dangerous?
-SELECT CASE
-         WHEN vulnerabilityAgeYears = 0 THEN 'a. same year'
-         WHEN vulnerabilityAgeYears <= 3 THEN 'b. 1-3 years old'
-         WHEN vulnerabilityAgeYears <= 9 THEN 'c. 4-9 years old'
-         ELSE 'd. 10+ years old'
-       END AS bug_age_when_listed,
-       COUNT(*) AS bugs,
-       ROUND(AVG(epssScore), 2) AS avg_exploit_probability
-FROM tablename
-GROUP BY 1
-ORDER BY 1;`,
-  },
+
   {
     label: "Ransomware's favorite vendors",
     sql:
